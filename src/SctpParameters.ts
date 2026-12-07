@@ -14,11 +14,6 @@ export type SctpParameters = {
 	 * bytes).
 	 */
 	maxReceiveMessageSize: number;
-
-	// TODO: SCTP: For backwards compatibility. Remove them in the future.
-	OS?: number;
-	MIS?: number;
-	maxMessageSize?: number;
 };
 
 /**

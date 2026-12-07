@@ -286,19 +286,7 @@ export class Transport<
 		this._getSendExtendedRtpCapabilities = getSendExtendedRtpCapabilities;
 		this._recvRtpCapabilities = recvRtpCapabilities;
 		this._canProduceByKind = canProduceByKind;
-		// NOTE: Let's clone received SctpParameters and adapt them to be backwards
-		// compatible with old mediasoup server versions.
 		this._sctpParameters = utils.clone(sctpParameters);
-
-		if (this._sctpParameters) {
-			this._sctpParameters.maxSendMessageSize =
-				this._sctpParameters.maxSendMessageSize ??
-				this._sctpParameters.maxMessageSize;
-
-			this._sctpParameters.maxReceiveMessageSize =
-				this._sctpParameters.maxReceiveMessageSize ??
-				this._sctpParameters.maxMessageSize;
-		}
 
 		// Clone and sanitize additionalSettings.
 		const clonedAdditionalSettings = utils.clone(additionalSettings) ?? {};
