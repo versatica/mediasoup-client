@@ -244,7 +244,7 @@ export class RemoteAnswerMediaSection extends RemoteMediaSection {
 
 								if (opusPtime !== undefined) {
 									offerCodec.parameters!['ptime'] = opusPtime;
-									codecParameters['ptime'] = opusPtime;
+									this._mediaObject.ptime = opusPtime;
 								}
 
 								// If opusNack is not set, we must remove NACK support for OPUS.
