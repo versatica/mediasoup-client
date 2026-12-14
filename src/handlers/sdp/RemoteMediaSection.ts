@@ -244,7 +244,6 @@ export class RemoteAnswerMediaSection extends RemoteMediaSection {
 
 								if (opusPtime !== undefined) {
 									offerCodec.parameters!['ptime'] = opusPtime;
-									codecParameters['ptime'] = opusPtime;
 									this._mediaObject.ptime = opusPtime;
 								}
 
