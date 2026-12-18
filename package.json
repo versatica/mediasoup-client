@@ -32,7 +32,7 @@
 			"default": "./lib/ortc.js"
 		},
 		"./enhancedEvents": {
-			"ortc": "./lib/enhancedEvents.d.ts",
+			"types": "./lib/enhancedEvents.d.ts",
 			"default": "./lib/enhancedEvents.js"
 		},
 		"./handlers/*": {
