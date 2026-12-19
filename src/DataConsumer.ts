@@ -1,7 +1,7 @@
-import { Logger } from './Logger';
-import { EnhancedEventEmitter } from './enhancedEvents';
-import type { SctpStreamParameters } from './SctpParameters';
-import type { AppData } from './types';
+import { Logger } from './Logger.js';
+import { EnhancedEventEmitter } from './enhancedEvents.js';
+import type { SctpStreamParameters } from './SctpParameters.js';
+import type { AppData } from './types.js';
 
 const logger = new Logger('DataConsumer');
 

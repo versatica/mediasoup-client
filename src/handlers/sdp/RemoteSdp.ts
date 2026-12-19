@@ -1,22 +1,22 @@
 import * as sdpTransform from 'sdp-transform';
 import type * as SdpTransform from 'sdp-transform';
-import { Logger } from '../../Logger';
+import { Logger } from '../../Logger.js';
 import {
 	RemoteMediaSection,
 	RemoteAnswerMediaSection,
 	RemoteOfferMediaSection,
-} from './RemoteMediaSection';
+} from './RemoteMediaSection.js';
 import type {
 	IceParameters,
 	IceCandidate,
 	DtlsParameters,
 	DtlsRole,
 	PlainRtpParameters,
-} from '../../Transport';
-import type { ProducerCodecOptions } from '../../Producer';
-import type { MediaKind, RtpParameters } from '../../RtpParameters';
-import type { SctpParameters } from '../../SctpParameters';
-import { version as mediasoupClientVersion } from '../../';
+} from '../../Transport.js';
+import type { ProducerCodecOptions } from '../../Producer.js';
+import type { MediaKind, RtpParameters } from '../../RtpParameters.js';
+import type { SctpParameters } from '../../SctpParameters.js';
+import { version as mediasoupClientVersion } from '../../index.js';
 
 const DependencyDescriptorCodecs = ['av1', 'h264', 'vp9'];
 

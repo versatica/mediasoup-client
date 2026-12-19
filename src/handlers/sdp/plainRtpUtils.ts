@@ -1,5 +1,5 @@
 import type * as SdpTransform from 'sdp-transform';
-import type { MediaKind, RtpEncodingParameters } from '../../RtpParameters';
+import type { MediaKind, RtpEncodingParameters } from '../../RtpParameters.js';
 
 export function extractPlainRtpParameters({
 	sdpObject,

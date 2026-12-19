@@ -1,28 +1,28 @@
-import { Logger } from './Logger';
-import { EnhancedEventEmitter } from './enhancedEvents';
-import { UnsupportedError, InvalidStateError } from './errors';
-import * as utils from './utils';
-import * as ortc from './ortc';
+import { Logger } from './Logger.js';
+import { EnhancedEventEmitter } from './enhancedEvents.js';
+import { UnsupportedError, InvalidStateError } from './errors.js';
+import * as utils from './utils.js';
+import * as ortc from './ortc.js';
 import {
 	Transport,
 	type TransportOptions,
 	type CanProduceByKind,
-} from './Transport';
+} from './Transport.js';
 import type {
 	HandlerFactory,
 	HandlerForcedRtpExtensions,
-} from './handlers/HandlerInterface';
-import { Chrome111 } from './handlers/Chrome111';
-import { Chrome74 } from './handlers/Chrome74';
-import { Firefox120 } from './handlers/Firefox120';
-import { Safari12 } from './handlers/Safari12';
-import { ReactNative106 } from './handlers/ReactNative106';
+} from './handlers/HandlerInterface.js';
+import { Chrome111 } from './handlers/Chrome111.js';
+import { Chrome74 } from './handlers/Chrome74.js';
+import { Firefox120 } from './handlers/Firefox120.js';
+import { Safari12 } from './handlers/Safari12.js';
+import { ReactNative106 } from './handlers/ReactNative106.js';
 import type {
 	RtpCapabilities,
 	MediaKind,
 	ExtendedRtpCapabilities,
-} from './RtpParameters';
-import type { AppData } from './types';
+} from './RtpParameters.js';
+import type { AppData } from './types.js';
 
 const logger = new Logger('Device');
 
@@ -343,10 +343,10 @@ export class Device {
 		// This may throw.
 		ortc.validateAndNormalizeRtpCapabilities(clonedRouterRtpCapabilities);
 
-		const { getNativeRtpCapabilities } = this._handlerFactory;
-
 		const clonedNativeRecvRtpCapabilities = utils.clone<RtpCapabilities>(
-			await getNativeRtpCapabilities({ direction: 'recvonly' })
+			await this._handlerFactory.getNativeRtpCapabilities({
+				direction: 'recvonly',
+			})
 		);
 
 		logger.debug(
@@ -358,7 +358,9 @@ export class Device {
 		ortc.validateAndNormalizeRtpCapabilities(clonedNativeRecvRtpCapabilities);
 
 		const clonedNativeSendRtpCapabilities = utils.clone<RtpCapabilities>(
-			await getNativeRtpCapabilities({ direction: 'sendonly' })
+			await this._handlerFactory.getNativeRtpCapabilities({
+				direction: 'sendonly',
+			})
 		);
 
 		logger.debug(
@@ -799,7 +801,7 @@ function getMacOSWebKitMajorVersion(userAgent?: string): number | undefined {
 		return undefined;
 	}
 
-	const match = userAgent.match(/AppleWebKit\/(\w+)/i);
+	const match = /AppleWebKit\/(\w+)/i.exec(userAgent);
 
 	if (match?.[1]) {
 		const majorVersion = Number(match[1]);

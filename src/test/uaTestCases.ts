@@ -1,4 +1,4 @@
-import type { BuiltinHandlerName, NavigatorUAData } from '../Device';
+import type { BuiltinHandlerName, NavigatorUAData } from '../Device.js';
 
 type UATestCase = {
 	desc: string;

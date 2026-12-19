@@ -13,9 +13,9 @@ import type {
 	ExtendedRtpCapabilities,
 	ExtendedRtpCodecCapability,
 	ExtendedRtpHeaderExtension,
-} from './RtpParameters';
-import type { SctpStreamParameters } from './SctpParameters';
-import * as utils from './utils';
+} from './RtpParameters.js';
+import type { SctpStreamParameters } from './SctpParameters.js';
+import * as utils from './utils.js';
 
 const RTP_PROBATOR_MID = 'probator';
 const RTP_PROBATOR_SSRC = 1234;

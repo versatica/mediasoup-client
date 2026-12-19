@@ -16,9 +16,15 @@
 		"type": "opencollective",
 		"url": "https://opencollective.com/mediasoup"
 	},
-	"main": "lib/index.js",
-	"types": "lib/index.d.ts",
+	"keywords": [
+		"webrtc",
+		"ortc",
+		"browser",
+		"nodejs"
+	],
+	"type": "module",
 	"exports": {
+		"./package.json": "./package.json",
 		".": {
 			"types": "./lib/index.d.ts",
 			"default": "./lib/index.js"
@@ -40,25 +46,19 @@
 			"default": "./lib/handlers/*.js"
 		},
 		"./fakeParameters": {
-			"types": "./lib/test/fakeParameters.d.ts",
-			"default": "./lib/test/fakeParameters.js"
+			"types": "./lib/fakeParameters.d.ts",
+			"default": "./lib/fakeParameters.js"
 		}
 	},
+	"sideEffects": false,
 	"files": [
 		"LICENSE",
 		"README.md",
-		"npm-scripts.mjs",
 		"lib"
 	],
 	"engines": {
-		"node": ">=22"
+		"node": ">=22.12"
 	},
-	"keywords": [
-		"webrtc",
-		"ortc",
-		"browser",
-		"nodejs"
-	],
 	"scripts": {
 		"prepare": "node npm-scripts.mjs prepare",
 		"prepublishOnly": "node npm-scripts.mjs prepublishOnly",
@@ -85,6 +85,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@jest/globals": "^30.5.2",
 		"@types/jest": "^30.0.0",
 		"@types/node": "^26.6.12",
 		"@types/sdp-transform": "^3.0.0",

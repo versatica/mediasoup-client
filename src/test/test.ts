@@ -3,16 +3,17 @@
  * FakeHandler device is used.
  */
 
+import { jest } from '@jest/globals';
 import { FakeMediaStreamTrack } from 'fake-mediastreamtrack';
 import * as sdpTransform from 'sdp-transform';
-import * as mediasoupClient from '../index';
-import * as sdpCommonUtils from '../handlers/sdp/commonUtils';
-import { UnsupportedError, InvalidStateError } from '../errors';
-import * as utils from '../utils';
-import type { RtpCapabilities } from '../RtpParameters';
-import { FakeHandler } from '../handlers/FakeHandler';
-import * as fakeParameters from './fakeParameters';
-import { uaTestCases } from './uaTestCases';
+import * as mediasoupClient from '../index.js';
+import * as sdpCommonUtils from '../handlers/sdp/commonUtils.js';
+import { UnsupportedError, InvalidStateError } from '../errors.js';
+import * as utils from '../utils.js';
+import type { RtpCapabilities } from '../RtpParameters.js';
+import { FakeHandler } from '../handlers/FakeHandler.js';
+import * as fakeParameters from '../fakeParameters.js';
+import { uaTestCases } from './uaTestCases.js';
 
 const { Device, detectDevice, detectDeviceAsync, parseScalabilityMode, debug } =
 	mediasoupClient;
@@ -1026,7 +1027,13 @@ test('transport.produceData() closes the DataChannel if the "producedata" listen
 		error
 	);
 
-	const { dataChannel } = await handlerSpy.mock.results[0]!.value;
+	const result = handlerSpy.mock.results[0]!;
+
+	if (result.type !== 'return') {
+		throw new Error('handler.sendDataChannel() did not return');
+	}
+
+	const { dataChannel } = await result.value;
 
 	expect(dataChannel.readyState).toBe('closed');
 

@@ -1,7 +1,9 @@
 /** @type {import('knip').KnipConfig} */
 const config = {
 	$schema: 'https://unpkg.com/knip@6/schema.json',
-	project: ['src/**/*.ts'],
+	// NOTE: The `!` suffix marks production files, so `knip --production`
+	// reports exports that are only used by tests.
+	project: ['src/**/*.ts!'],
 	ignoreDependencies: [
 		// Imported as `events`, which knip takes as the Node.js built-in module,
 		// but bundlers for the browser resolve it to this npm package.

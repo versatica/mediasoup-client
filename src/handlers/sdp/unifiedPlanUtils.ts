@@ -1,7 +1,7 @@
 import type {
 	RtpCodecParameters,
 	RtpEncodingParameters,
-} from '../../RtpParameters';
+} from '../../RtpParameters.js';
 import type * as SdpTransform from 'sdp-transform';
 
 export function getRtpEncodings({
