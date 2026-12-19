@@ -1,13 +1,13 @@
-import { EnhancedEventEmitter } from '../enhancedEvents';
+import { EnhancedEventEmitter } from '../enhancedEvents.js';
 import type {
 	IceParameters,
 	IceCandidate,
 	DtlsParameters,
 	IceGatheringState,
 	ConnectionState,
-} from '../Transport';
-import type { ProducerCodecOptions, OnRtpSenderCallback } from '../Producer';
-import type { OnRtpReceiverCallback } from '../Consumer';
+} from '../Transport.js';
+import type { ProducerCodecOptions, OnRtpSenderCallback } from '../Producer.js';
+import type { OnRtpReceiverCallback } from '../Consumer.js';
 import type {
 	RtpCapabilities,
 	RtpCodecCapability,
@@ -15,16 +15,19 @@ import type {
 	RtpEncodingParameters,
 	RtpHeaderExtensionUri,
 	ExtendedRtpCapabilities,
-} from '../RtpParameters';
-import type { SctpParameters, SctpStreamParameters } from '../SctpParameters';
+} from '../RtpParameters.js';
+import type {
+	SctpParameters,
+	SctpStreamParameters,
+} from '../SctpParameters.js';
 
 export type HandlerFactoryOptions = {
 	forcedRtpExtensions?: HandlerForcedRtpExtensions;
 };
 
-export type HandlerForcedRtpExtensions = {
-	[K in RtpHeaderExtensionUri]?: boolean;
-};
+export type HandlerForcedRtpExtensions = Partial<
+	Record<RtpHeaderExtensionUri, boolean>
+>;
 
 export type HandlerFactory = {
 	name: string;

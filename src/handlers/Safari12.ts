@@ -1,21 +1,21 @@
 import * as sdpTransform from 'sdp-transform';
 import type * as SdpTransform from 'sdp-transform';
-import { EnhancedEventEmitter } from '../enhancedEvents';
-import { Logger } from '../Logger';
-import * as ortc from '../ortc';
-import { InvalidStateError } from '../errors';
-import { parse as parseScalabilityMode } from '../scalabilityModes';
-import type { IceParameters, DtlsRole } from '../Transport';
+import { EnhancedEventEmitter } from '../enhancedEvents.js';
+import { Logger } from '../Logger.js';
+import * as ortc from '../ortc.js';
+import { InvalidStateError } from '../errors.js';
+import { parse as parseScalabilityMode } from '../scalabilityModes.js';
+import type { IceParameters, DtlsRole } from '../Transport.js';
 import type {
 	RtpCapabilities,
 	MediaKind,
 	ExtendedRtpCapabilities,
-} from '../RtpParameters';
-import type { SctpStreamParameters } from '../SctpParameters';
-import { RemoteSdp } from './sdp/RemoteSdp';
-import * as sdpCommonUtils from './sdp/commonUtils';
-import * as sdpUnifiedPlanUtils from './sdp/unifiedPlanUtils';
-import * as ortcUtils from './ortc/utils';
+} from '../RtpParameters.js';
+import type { SctpStreamParameters } from '../SctpParameters.js';
+import { RemoteSdp } from './sdp/RemoteSdp.js';
+import * as sdpCommonUtils from './sdp/commonUtils.js';
+import * as sdpUnifiedPlanUtils from './sdp/unifiedPlanUtils.js';
+import * as ortcUtils from './ortc/utils.js';
 import type {
 	HandlerFactoryOptions,
 	HandlerForcedRtpExtensions,
@@ -32,7 +32,7 @@ import type {
 	HandlerSendDataChannelResult,
 	HandlerReceiveDataChannelOptions,
 	HandlerReceiveDataChannelResult,
-} from './HandlerInterface';
+} from './HandlerInterface.js';
 
 const logger = new Logger('Safari12');
 

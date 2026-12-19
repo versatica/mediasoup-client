@@ -1,30 +1,30 @@
 import { FakeMediaStreamTrack } from 'fake-mediastreamtrack';
 import type * as SdpTransform from 'sdp-transform';
-import { EnhancedEventEmitter } from '../enhancedEvents';
-import { Logger } from '../Logger';
-import * as utils from '../utils';
-import * as ortc from '../ortc';
-import { InvalidStateError } from '../errors';
+import { EnhancedEventEmitter } from '../enhancedEvents.js';
+import { Logger } from '../Logger.js';
+import * as utils from '../utils.js';
+import * as ortc from '../ortc.js';
+import { InvalidStateError } from '../errors.js';
 import type {
 	IceParameters,
 	DtlsParameters,
 	DtlsRole,
 	IceGatheringState,
 	ConnectionState,
-} from '../Transport';
+} from '../Transport.js';
 import type {
 	RtpCapabilities,
 	MediaKind,
 	RtpParameters,
 	ExtendedRtpCapabilities,
-} from '../RtpParameters';
-import { FakeEventTarget } from './fakeEvents/FakeEventTarget';
-import {
+} from '../RtpParameters.js';
+import { FakeEventTarget } from './fakeEvents/FakeEventTarget.js';
+import type {
 	FakeEventListener,
 	FakeAddEventListenerOptions,
 	FakeEventListenerOptions,
-} from './fakeEvents/FakeEventListener';
-import { FakeEvent } from './fakeEvents/FakeEvent';
+} from './fakeEvents/FakeEventListener.js';
+import { FakeEvent } from './fakeEvents/FakeEvent.js';
 import type {
 	HandlerFactory,
 	HandlerInterface,
@@ -39,7 +39,7 @@ import type {
 	HandlerSendDataChannelResult,
 	HandlerReceiveDataChannelOptions,
 	HandlerReceiveDataChannelResult,
-} from './HandlerInterface';
+} from './HandlerInterface.js';
 
 const logger = new Logger('FakeHandler');
 

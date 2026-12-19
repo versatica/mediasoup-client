@@ -31,8 +31,7 @@ export function deepFreeze<T>(data: T): T {
 
 	// Freeze properties before freezing self.
 	for (const name of propNames) {
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const value = (data as any)[name];
+		const value = (data as Record<PropertyKey, unknown>)[name];
 
 		if ((value && typeof value === 'object') || typeof value === 'function') {
 			deepFreeze(value);

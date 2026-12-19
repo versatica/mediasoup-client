@@ -1,8 +1,8 @@
-import { Logger } from './Logger';
-import { EnhancedEventEmitter } from './enhancedEvents';
-import { InvalidStateError } from './errors';
-import type { SctpStreamParameters } from './SctpParameters';
-import type { AppData } from './types';
+import { Logger } from './Logger.js';
+import { EnhancedEventEmitter } from './enhancedEvents.js';
+import { InvalidStateError } from './errors.js';
+import type { SctpStreamParameters } from './SctpParameters.js';
+import type { AppData } from './types.js';
 
 const logger = new Logger('DataProducer');
 
@@ -207,14 +207,14 @@ export class DataProducer<
 	 *
 	 * @param {String|Blob|ArrayBuffer|ArrayBufferView} data.
 	 */
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	send(data: any): void {
+	send(data: string | Blob | ArrayBuffer | ArrayBufferView): void {
 		logger.debug('send()');
 
 		if (this._closed) {
 			throw new InvalidStateError('closed');
 		}
 
+		// @ts-expect-error -- TypeScript doesn't know this.
 		this._dataChannel.send(data);
 	}
 

@@ -1,5 +1,5 @@
-import * as mediasoupClient from '../index';
-import * as utils from '../utils';
+import * as mediasoupClient from './index.js';
+import * as utils from './utils.js';
 
 function generateFakeUuid(): string {
 	return String(utils.generateRandomNumber());
