@@ -18,7 +18,7 @@ import type { MediaKind, RtpParameters } from '../../RtpParameters.js';
 import type { SctpParameters } from '../../SctpParameters.js';
 import { version as mediasoupClientVersion } from '../../index.js';
 
-const DependencyDescriptorCodecs = ['av1', 'h264', 'vp9'];
+const DependencyDescriptorCodecs = ['av1', 'h264', 'vp9', 'vp8'];
 
 const logger = new Logger('RemoteSdp');
 
