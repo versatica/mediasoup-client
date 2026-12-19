@@ -1,13 +1,12 @@
-import {
+import type {
 	FakeEventListenerOrEventListenerObject,
-	FakeEventListener,
 	FakeAddEventListenerOptions,
 	FakeEventListenerOptions,
-} from './FakeEventListener';
-import { FakeEvent } from './FakeEvent';
+} from './FakeEventListener.js';
+import { FakeEvent } from './FakeEvent.js';
 
 interface FakeListenerEntry {
-	callback: FakeEventListener;
+	callback: FakeEventListenerOrEventListenerObject;
 	once: boolean;
 }
 
@@ -26,8 +25,7 @@ export class FakeEventTarget implements EventTarget {
 		this.listeners[type] = this.listeners[type] ?? [];
 
 		this.listeners[type].push({
-			callback:
-				typeof callback === 'function' ? callback : callback.handleEvent,
+			callback,
 			once: typeof options === 'object' && options.once === true,
 		});
 	}
@@ -47,9 +45,7 @@ export class FakeEventTarget implements EventTarget {
 		}
 
 		this.listeners[type] = this.listeners[type].filter(
-			listener =>
-				listener.callback !==
-				(typeof callback === 'function' ? callback : callback.handleEvent)
+			listener => listener.callback !== callback
 		);
 	}
 
@@ -66,7 +62,11 @@ export class FakeEventTarget implements EventTarget {
 
 		for (const listener of [...entries]) {
 			try {
-				listener.callback.call(this, event);
+				if (typeof listener.callback === 'function') {
+					listener.callback.call(this, event);
+				} else {
+					listener.callback.handleEvent(event);
+				}
 			} catch (error) {
 				// Avoid that the error breaks the iteration.
 				setTimeout(() => {

@@ -31,6 +31,7 @@ const PRETTIER_PATHS = [
 	'npm-scripts.mjs',
 	'package.json',
 	'tsconfig.json',
+	'tsconfig.build.json',
 	'src',
 ];
 
@@ -172,8 +173,12 @@ function buildTypescript({ force, args = '' }) {
 
 	deleteLib();
 
-	// Generate .js CommonJS code and .d.ts TypeScript declaration files in lib/.
-	executeCmd(`tsc ${args}`);
+	// Type check everything, tests included, without generating anything.
+	executeCmd('tsc --noEmit');
+
+	// Generate .js ESM code and .d.ts TypeScript declaration files in lib/.
+	// NOTE: tsconfig.build.json excludes tests, so they don't end in lib/.
+	executeCmd(`tsc -p tsconfig.build.json ${args}`);
 
 	// NOTE: This must happen here (and not just in the `release` task) because
 	// the published tarball is built in GitHub Actions: `npm publish` runs the
@@ -187,9 +192,8 @@ function buildTypescript({ force, args = '' }) {
 function watchTypescript({ args = '' } = {}) {
 	logInfo('watchTypescript()');
 
-	deleteLib();
-
-	executeCmd(`tsc --watch ${args}`);
+	// Type check everything, tests included, without generating anything.
+	executeCmd(`tsc --watch --noEmit ${args}`);
 }
 
 function lint() {
@@ -213,6 +217,10 @@ function lint() {
 	executeCmd(`prettier --check ${prettierFiles}`);
 
 	executeCmd('knip --config knip.config.mjs --treat-config-hints-as-errors');
+	// NOTE: Exports only used by tests are reported in production mode.
+	executeCmd(
+		'knip --config knip.config.mjs --production --treat-config-hints-as-errors'
+	);
 }
 
 function format() {
@@ -226,13 +234,17 @@ function format() {
 function test({ args = '' } = {}) {
 	logInfo('test()');
 
-	executeCmd(`jest --silent false --detectOpenHandles ${args}`);
+	executeCmd(`jest --silent false --detectOpenHandles ${args}`, {
+		env: { NODE_OPTIONS: '--experimental-vm-modules' },
+	});
 }
 
 function coverage({ args = '' } = {}) {
 	logInfo('coverage()');
 
-	executeCmd(`jest --coverage ${args}`);
+	executeCmd(`jest --coverage ${args}`, {
+		env: { NODE_OPTIONS: '--experimental-vm-modules' },
+	});
 	executeCmd('open-cli coverage/lcov-report/index.html');
 }
 
@@ -370,11 +382,14 @@ function checkGitClean() {
 	}
 }
 
-function executeCmd(command) {
+function executeCmd(command, { env = {} } = {}) {
 	logInfo(`executeCmd(): ${command}`);
 
 	try {
-		execSync(command, { stdio: ['ignore', process.stdout, process.stderr] });
+		execSync(command, {
+			stdio: ['ignore', process.stdout, process.stderr],
+			env: { ...process.env, ...env },
+		});
 	} catch (error) {
 		logError(`executeCmd() failed, exiting: ${error}`);
 
@@ -383,11 +398,11 @@ function executeCmd(command) {
 }
 
 // eslint-disable-next-line no-unused-vars
-function executeInteractiveCmd(command) {
+function executeInteractiveCmd(command, { env = {} } = {}) {
 	logInfo(`executeInteractiveCmd(): ${command}`);
 
 	try {
-		execSync(command, { stdio: 'inherit', env: process.env });
+		execSync(command, { stdio: 'inherit', env: { ...process.env, ...env } });
 	} catch (error) {
 		logError(`executeInteractiveCmd() failed, exiting: ${error}`);
 

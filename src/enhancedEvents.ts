@@ -8,7 +8,7 @@ import { EventEmitter as RuntimeEventEmitter } from 'events';
 // `@types/events-alias` alias in `dependencies`) so the generated TypeScript
 // declarations don't depend on Node.js types.
 import type { EventEmitter as EventEmitterType, Listener } from 'events-alias';
-import { Logger } from './Logger';
+import { Logger } from './Logger.js';
 
 const EventEmitter = RuntimeEventEmitter as unknown as typeof EventEmitterType;
 

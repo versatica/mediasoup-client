@@ -1,21 +1,21 @@
 import * as sdpTransform from 'sdp-transform';
 import type * as SdpTransform from 'sdp-transform';
-import * as utils from '../../utils';
+import * as utils from '../../utils.js';
 import type {
 	IceParameters,
 	IceCandidate,
 	DtlsParameters,
 	DtlsRole,
 	PlainRtpParameters,
-} from '../../Transport';
-import type { ProducerCodecOptions } from '../../Producer';
+} from '../../Transport.js';
+import type { ProducerCodecOptions } from '../../Producer.js';
 import type {
 	MediaKind,
 	RtpParameters,
 	RtpCodecParameters,
 	RtcpFeedback,
-} from '../../RtpParameters';
-import type { SctpParameters } from '../../SctpParameters';
+} from '../../RtpParameters.js';
+import type { SctpParameters } from '../../SctpParameters.js';
 
 export abstract class RemoteMediaSection {
 	// SDP media object.
@@ -244,7 +244,7 @@ export class RemoteAnswerMediaSection extends RemoteMediaSection {
 
 								if (opusPtime !== undefined) {
 									offerCodec.parameters!['ptime'] = opusPtime;
-									codecParameters['ptime'] = opusPtime;
+									this._mediaObject.ptime = opusPtime;
 								}
 
 								// If opusNack is not set, we must remove NACK support for OPUS.
@@ -444,7 +444,7 @@ export class RemoteAnswerMediaSection extends RemoteMediaSection {
 			return;
 		}
 
-		const layers: { [rid: string | number]: RTCRtpEncodingParameters } = {};
+		const layers: Record<string | number, RTCRtpEncodingParameters> = {};
 
 		for (const encoding of encodings) {
 			if (encoding.rid) {

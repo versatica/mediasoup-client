@@ -1,13 +1,13 @@
-import { Logger } from './Logger';
-import { EnhancedEventEmitter } from './enhancedEvents';
-import { UnsupportedError, InvalidStateError } from './errors';
+import { Logger } from './Logger.js';
+import { EnhancedEventEmitter } from './enhancedEvents.js';
+import { UnsupportedError, InvalidStateError } from './errors.js';
 import type {
 	MediaKind,
 	RtpCodecCapability,
 	RtpParameters,
 	RtpEncodingParameters,
-} from './RtpParameters';
-import type { AppData } from './types';
+} from './RtpParameters.js';
+import type { AppData } from './types.js';
 
 const logger = new Logger('Producer');
 
@@ -144,7 +144,6 @@ export class Producer<
 		this._disableTrackOnPause = disableTrackOnPause;
 		this._zeroRtpOnPause = zeroRtpOnPause;
 		this._appData = appData ?? ({} as ProducerAppData);
-		this.onTrackEnded = this.onTrackEnded.bind(this);
 
 		// NOTE: Minor issue. If zeroRtpOnPause is true, we cannot emit the
 		// '@replacetrack' event here.
@@ -458,15 +457,6 @@ export class Producer<
 		});
 	}
 
-	private onTrackEnded(): void {
-		logger.debug('track "ended" event');
-
-		this.safeEmit('trackended');
-
-		// Emit observer event.
-		this._observer.safeEmit('trackended');
-	}
-
 	private handleTrack(): void {
 		if (!this._track) {
 			return;
@@ -489,4 +479,13 @@ export class Producer<
 			}
 		} catch (error) {}
 	}
+
+	private readonly onTrackEnded = (): void => {
+		logger.debug('track "ended" event');
+
+		this.safeEmit('trackended');
+
+		// Emit observer event.
+		this._observer.safeEmit('trackended');
+	};
 }

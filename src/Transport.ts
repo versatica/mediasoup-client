@@ -1,27 +1,27 @@
 import { AwaitQueue } from 'awaitqueue';
-import { Logger } from './Logger';
-import { EnhancedEventEmitter } from './enhancedEvents';
-import { UnsupportedError, InvalidStateError } from './errors';
-import * as utils from './utils';
-import * as ortc from './ortc';
+import { Logger } from './Logger.js';
+import { EnhancedEventEmitter } from './enhancedEvents.js';
+import { UnsupportedError, InvalidStateError } from './errors.js';
+import * as utils from './utils.js';
+import * as ortc from './ortc.js';
 import {
 	type HandlerFactory,
 	HandlerInterface,
 	type HandlerReceiveOptions,
-} from './handlers/HandlerInterface';
-import { Producer, type ProducerOptions } from './Producer';
-import { Consumer, type ConsumerOptions } from './Consumer';
-import { DataProducer, type DataProducerOptions } from './DataProducer';
-import { DataConsumer, type DataConsumerOptions } from './DataConsumer';
+} from './handlers/HandlerInterface.js';
+import { Producer, type ProducerOptions } from './Producer.js';
+import { Consumer, type ConsumerOptions } from './Consumer.js';
+import { DataProducer, type DataProducerOptions } from './DataProducer.js';
+import { DataConsumer, type DataConsumerOptions } from './DataConsumer.js';
 import type {
 	RtpCapabilities,
 	RtpParameters,
 	MediaKind,
 	RtpEncodingParameters,
 	ExtendedRtpCapabilities,
-} from './RtpParameters';
-import type { SctpParameters, SctpStreamParameters } from './SctpParameters';
-import type { AppData } from './types';
+} from './RtpParameters.js';
+import type { SctpParameters, SctpStreamParameters } from './SctpParameters.js';
+import type { AppData } from './types.js';
 
 const logger = new Logger('Transport');
 
@@ -286,19 +286,7 @@ export class Transport<
 		this._getSendExtendedRtpCapabilities = getSendExtendedRtpCapabilities;
 		this._recvRtpCapabilities = recvRtpCapabilities;
 		this._canProduceByKind = canProduceByKind;
-		// NOTE: Let's clone received SctpParameters and adapt them to be backwards
-		// compatible with old mediasoup server versions.
 		this._sctpParameters = utils.clone(sctpParameters);
-
-		if (this._sctpParameters) {
-			this._sctpParameters.maxSendMessageSize =
-				this._sctpParameters.maxSendMessageSize ??
-				this._sctpParameters.maxMessageSize;
-
-			this._sctpParameters.maxReceiveMessageSize =
-				this._sctpParameters.maxReceiveMessageSize ??
-				this._sctpParameters.maxMessageSize;
-		}
 
 		// Clone and sanitize additionalSettings.
 		const clonedAdditionalSettings = utils.clone(additionalSettings) ?? {};

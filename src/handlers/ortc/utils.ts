@@ -1,9 +1,9 @@
-import { Logger } from '../../Logger';
-import type { HandlerForcedRtpExtensions } from '../../handlers/HandlerInterface';
+import { Logger } from '../../Logger.js';
+import type { HandlerForcedRtpExtensions } from '../../handlers/HandlerInterface.js';
 import type {
 	RtpCapabilities,
 	RtpHeaderExtensionUri,
-} from '../../RtpParameters';
+} from '../../RtpParameters.js';
 
 const logger = new Logger('ortc/utils');
 

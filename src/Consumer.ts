@@ -1,8 +1,8 @@
-import { Logger } from './Logger';
-import { EnhancedEventEmitter } from './enhancedEvents';
-import { InvalidStateError } from './errors';
-import type { MediaKind, RtpParameters } from './RtpParameters';
-import type { AppData } from './types';
+import { Logger } from './Logger.js';
+import { EnhancedEventEmitter } from './enhancedEvents.js';
+import { InvalidStateError } from './errors.js';
+import type { MediaKind, RtpParameters } from './RtpParameters.js';
+import type { AppData } from './types.js';
 
 const logger = new Logger('Consumer');
 
@@ -95,7 +95,6 @@ export class Consumer<
 		this._rtpParameters = rtpParameters;
 		this._paused = !track.enabled;
 		this._appData = appData ?? ({} as ConsumerAppData);
-		this.onTrackEnded = this.onTrackEnded.bind(this);
 
 		this.handleTrack();
 	}
@@ -296,15 +295,6 @@ export class Consumer<
 		this._observer.safeEmit('resume');
 	}
 
-	private onTrackEnded(): void {
-		logger.debug('track "ended" event');
-
-		this.safeEmit('trackended');
-
-		// Emit observer event.
-		this._observer.safeEmit('trackended');
-	}
-
 	private handleTrack(): void {
 		this._track.addEventListener('ended', this.onTrackEnded);
 	}
@@ -315,4 +305,13 @@ export class Consumer<
 			this._track.stop();
 		} catch (error) {}
 	}
+
+	private readonly onTrackEnded = (): void => {
+		logger.debug('track "ended" event');
+
+		this.safeEmit('trackended');
+
+		// Emit observer event.
+		this._observer.safeEmit('trackended');
+	};
 }

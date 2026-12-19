@@ -4,7 +4,7 @@ import type {
 	DtlsParameters,
 	DtlsRole,
 	FingerprintAlgorithm,
-} from '../../Transport';
+} from '../../Transport.js';
 import type {
 	RtpCapabilities,
 	RtpCodecCapability,
@@ -12,7 +12,7 @@ import type {
 	RtpHeaderExtensionUri,
 	RtpParameters,
 	RtcpFeedback,
-} from '../../RtpParameters';
+} from '../../RtpParameters.js';
 
 /**
  * This function extracs RTP capabilities from the given SDP.
