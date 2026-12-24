@@ -118,7 +118,7 @@ async function run() {
 		}
 
 		case 'release': {
-			await release({ args: taskArgs });
+			release({ args: taskArgs });
 
 			break;
 		}
@@ -310,7 +310,7 @@ function checkRelease() {
 	publishDryRun();
 }
 
-async function release({ args = '' } = {}) {
+function release({ args = '' } = {}) {
 	logInfo('release()');
 
 	const version = args.trim();
