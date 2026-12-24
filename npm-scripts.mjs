@@ -418,7 +418,7 @@ function logInfo(...args) {
 // eslint-disable-next-line no-unused-vars
 function logWarn(...args) {
 	// eslint-disable-next-line no-console
-	console.warn(`npm-scripts.mjs \x1b[33m[WARN] [${task}]\x1b\0m`, ...args);
+	console.warn(`npm-scripts.mjs \x1b[33m[WARN] [${task}]\x1b[0m`, ...args);
 }
 
 function logError(...args) {

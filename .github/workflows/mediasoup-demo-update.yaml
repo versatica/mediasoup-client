@@ -69,7 +69,7 @@ jobs:
       # the whole `workflow_run` chain. So even though this workflow runs two hops
       # below the original tag push:
       #
-      #   push tag X.Y.Z -> mediasoup-npm-publish -> here
+      #   push tag X.Y.Z -> mediasoup-client-npm-publish -> here
       #
       # `head_branch` is still the original tag X.Y.Z, i.e. exactly the version
       # that was just released.
