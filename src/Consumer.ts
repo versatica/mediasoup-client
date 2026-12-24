@@ -183,7 +183,7 @@ export class Consumer<
 	/**
 	 * Closes the Consumer.
 	 */
-	override close(): void {
+	close(): void {
 		if (this._closed) {
 			return;
 		}
@@ -198,10 +198,6 @@ export class Consumer<
 
 		// Emit observer event.
 		this._observer.safeEmit('close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
-		this._observer.close();
 	}
 
 	/**
@@ -222,10 +218,6 @@ export class Consumer<
 
 		// Emit observer event.
 		this._observer.safeEmit('close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
-		this._observer.close();
 	}
 
 	/**

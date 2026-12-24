@@ -234,7 +234,7 @@ export class Chrome111
 		return NAME;
 	}
 
-	override close(): void {
+	close(): void {
 		logger.debug('close()');
 
 		if (this._closed) {
@@ -266,9 +266,6 @@ export class Chrome111
 		);
 
 		this.emit('@close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
 	}
 
 	async updateIceServers(iceServers: RTCIceServer[]): Promise<void> {

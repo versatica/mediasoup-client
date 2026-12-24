@@ -132,7 +132,7 @@ export class FakeHandler
 		return NAME;
 	}
 
-	override close(): void {
+	close(): void {
 		logger.debug('close()');
 
 		if (this._closed) {
@@ -140,9 +140,6 @@ export class FakeHandler
 		}
 
 		this._closed = true;
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
 	}
 
 	// NOTE: Custom method for simulation purposes.

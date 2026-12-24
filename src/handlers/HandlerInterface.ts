@@ -137,7 +137,7 @@ export abstract class HandlerInterface extends EnhancedEventEmitter<HandlerEvent
 
 	abstract get name(): string;
 
-	abstract override close(): void;
+	abstract close(): void;
 
 	abstract updateIceServers(iceServers: RTCIceServer[]): Promise<void>;
 

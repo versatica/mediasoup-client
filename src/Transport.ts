@@ -376,7 +376,7 @@ export class Transport<
 	/**
 	 * Close the Transport.
 	 */
-	override close(): void {
+	close(): void {
 		if (this._closed) {
 			return;
 		}
@@ -426,10 +426,6 @@ export class Transport<
 
 		// Emit observer event.
 		this._observer.safeEmit('close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
-		this._observer.close();
 	}
 
 	/**

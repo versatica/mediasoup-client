@@ -162,7 +162,7 @@ export class DataConsumer<
 	/**
 	 * Closes the DataConsumer.
 	 */
-	override close(): void {
+	close(): void {
 		if (this._closed) {
 			return;
 		}
@@ -177,10 +177,6 @@ export class DataConsumer<
 
 		// Emit observer event.
 		this._observer.safeEmit('close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
-		this._observer.close();
 	}
 
 	/**
@@ -201,10 +197,6 @@ export class DataConsumer<
 
 		// Emit observer event.
 		this._observer.safeEmit('close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
-		this._observer.close();
 	}
 
 	private handleDataChannel(): void {
@@ -255,10 +247,6 @@ export class DataConsumer<
 
 			// Emit observer event.
 			this._observer.safeEmit('close');
-
-			// Invoke close() in EnhancedEventEmitter classes.
-			super.close();
-			this._observer.close();
 		});
 
 		this._dataChannel.addEventListener('message', event => {

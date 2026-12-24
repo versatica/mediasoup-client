@@ -157,7 +157,7 @@ export class DataProducer<
 	/**
 	 * Closes the DataProducer.
 	 */
-	override close(): void {
+	close(): void {
 		if (this._closed) {
 			return;
 		}
@@ -172,10 +172,6 @@ export class DataProducer<
 
 		// Emit observer event.
 		this._observer.safeEmit('close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
-		this._observer.close();
 	}
 
 	/**
@@ -196,10 +192,6 @@ export class DataProducer<
 
 		// Emit observer event.
 		this._observer.safeEmit('close');
-
-		// Invoke close() in EnhancedEventEmitter classes.
-		super.close();
-		this._observer.close();
 	}
 
 	/**
@@ -266,10 +258,6 @@ export class DataProducer<
 
 			// Emit observer event.
 			this._observer.safeEmit('close');
-
-			// Invoke close() in EnhancedEventEmitter classes.
-			super.close();
-			this._observer.close();
 		});
 
 		this._dataChannel.addEventListener('message', () => {
