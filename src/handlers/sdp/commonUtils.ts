@@ -256,7 +256,6 @@ export function applyCodecParameters({
 
 		if (!fmtp) {
 			fmtp = { payload: codec.payloadType, config: '' };
-			answerMediaObject.fmtp.push(fmtp);
 		}
 
 		const parameters = sdpTransform.parseParams(fmtp.config);
@@ -282,6 +281,12 @@ export function applyCodecParameters({
 			}
 
 			fmtp.config += `${key}=${parameters[key]}`;
+		}
+
+		// Add the new fmtp only if it has content, since an a=fmtp line without
+		// parameters is not valid SDP.
+		if (fmtp.config && !answerMediaObject.fmtp.includes(fmtp)) {
+			answerMediaObject.fmtp.push(fmtp);
 		}
 	}
 }
